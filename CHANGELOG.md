@@ -2,4 +2,4 @@
 
 ## Unreleased
 
-- Initialize the greeting fixture.
+- Record the fixture maintenance update.
