@@ -7,8 +7,8 @@ check() {
   actual=$("$root/bin/greet" "$@")
   if [ "$actual" = "$expected" ]; then echo "ok - greet $*"; else echo "not ok - greet $*: got '$actual'"; fail=1; fi
 }
-check 'Hello, world!'
+check 'Hello, traveler!'
 check 'Hello, Ada!' Ada
 check 'HELLO, ADA!' --shout Ada
-check 'HELLO, WORLD!' --shout
+check 'HELLO, TRAVELER!' --shout
 exit $fail
