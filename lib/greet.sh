@@ -6,5 +6,5 @@ greet() {
     greet "$@" | tr '[:lower:]' '[:upper:]'
     return
   fi
-  printf 'Hello, %s!\n' "${1:-world}"
+  printf 'Hello, %s!\n' "${1:-traveler}"
 }
