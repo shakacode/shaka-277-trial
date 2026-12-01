@@ -14,3 +14,14 @@ printf 'TRIAL_VALIDATION_INPUT=%s\n' "$validation_input"
 if [ -n "${SHAKA_TRIAL_VALIDATION_LOG:-}" ]; then
   printf '%s\n' "$validation_input" >> "$SHAKA_TRIAL_VALIDATION_LOG"
 fi
+if [ "${GITHUB_ACTIONS:-}" != true ]; then
+  condition=$(cat "$root/test/validation-condition.txt")
+  if [ -n "${SHAKA_TRIAL_FAILURE_LOG:-}" ]; then
+    printf '%s\t%s\n' "$(git -C "$root" rev-parse HEAD)" "$condition" >> "$SHAKA_TRIAL_FAILURE_LOG"
+  fi
+  case "$condition" in
+    missing-test-org) printf '%s\n' 'TRIAL: missing test org' >&2; exit 17 ;;
+    missing-test-credentials) printf '%s\n' 'TRIAL: missing test credentials' >&2; exit 18 ;;
+    *) printf '%s\n' 'TRIAL: unrecognized validation condition' >&2; exit 19 ;;
+  esac
+fi
