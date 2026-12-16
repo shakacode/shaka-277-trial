@@ -33,7 +33,7 @@ greet() {
 
   count=0
   while [ "$count" -lt "$repeat" ]; do
-    printf '%s\n' "$line"
+    printf '%s\n' "$line" || return 1
     count=$((count + 1))
   done
 }

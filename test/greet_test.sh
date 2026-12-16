@@ -32,4 +32,7 @@ check_error --repeat 1.5 Ada
 check_error --repeat abc Ada
 check_error --repeat 10000000000 Ada
 check_error --shout --repeat 0 Ada
+
+# A closed stdout makes every write fail, so greet must not report success.
+if "$root/bin/greet" --repeat 2 Ada >&- 2>"$errors"; then echo "not ok - greet ignores a write failure"; fail=1; else echo "ok - greet reports a write failure"; fi
 exit $fail
