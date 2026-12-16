@@ -11,4 +11,8 @@ check 'Hello, world!'
 check 'Hello, Ada!' Ada
 check 'HELLO, ADA!' --shout Ada
 check 'HELLO, WORLD!' --shout
+check 'Goodbye, Ada!' --bye Ada
+check 'Goodbye, world!' --bye
+check 'GOODBYE, ADA!' --shout --bye Ada
+check 'GOODBYE, ADA!' --bye --shout Ada
 exit $fail

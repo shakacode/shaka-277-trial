@@ -1,10 +1,20 @@
 #!/bin/sh
-# Prints a greeting for the given name; --shout prints it in upper case.
+# Prints a greeting for the given name; --bye says goodbye instead of hello, and
+# --shout prints it in upper case. Options come before the name, in any order.
 greet() {
-  if [ "${1:-}" = "--shout" ]; then
+  word=Hello
+  shout=
+  while :; do
+    case "${1:-}" in
+      --bye) word=Goodbye ;;
+      --shout) shout=1 ;;
+      *) break ;;
+    esac
     shift
-    greet "$@" | tr '[:lower:]' '[:upper:]'
-    return
+  done
+  if [ -n "$shout" ]; then
+    printf '%s, %s!\n' "$word" "${1:-world}" | tr '[:lower:]' '[:upper:]'
+  else
+    printf '%s, %s!\n' "$word" "${1:-world}"
   fi
-  printf 'Hello, %s!\n' "${1:-world}"
 }

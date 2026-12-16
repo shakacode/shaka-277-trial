@@ -5,3 +5,5 @@ Disposable public fixture for live acceptance checks on
 safe to delete.
 
 `bin/greet NAME` prints a greeting; `bin/greet --shout NAME` prints it in upper case. Run `bin/setup`, `bin/test`, and `bin/validate`.
+
+`bin/greet --bye NAME` says goodbye instead of hello; combine it with `--shout` in either order.
