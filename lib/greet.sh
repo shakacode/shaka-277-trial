@@ -1,10 +1,16 @@
 #!/bin/sh
-# Prints a greeting for the given name; --shout prints it in upper case.
+# Prints a greeting for the given name; --shout prints it in upper case and
+# --lower in lower case. When both are given, the last one wins.
 greet() {
-  if [ "${1:-}" = "--shout" ]; then
+  mode=""
+  while [ "${1:-}" = "--shout" ] || [ "${1:-}" = "--lower" ]; do
+    mode=${1#--}
     shift
-    greet "$@" | tr '[:lower:]' '[:upper:]'
-    return
-  fi
-  printf 'Hello, %s!\n' "${1:-world}"
+  done
+  out=$(printf 'Hello, %s!' "${1:-world}")
+  case "$mode" in
+    shout) printf '%s\n' "$out" | tr '[:lower:]' '[:upper:]' ;;
+    lower) printf '%s\n' "$out" | tr '[:upper:]' '[:lower:]' ;;
+    *) printf '%s\n' "$out" ;;
+  esac
 }
