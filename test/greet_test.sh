@@ -11,4 +11,8 @@ check 'Hello, world!'
 check 'Hello, Ada!' Ada
 check 'HELLO, ADA!' --shout Ada
 check 'HELLO, WORLD!' --shout
+check '!adA ,olleH' --reverse Ada
+check '!DLROW ,OLLEH' --reverse --shout
+check '!ADA ,OLLEH' --shout --reverse Ada
+check '!dlrow ,olleH' --reverse
 exit $fail
